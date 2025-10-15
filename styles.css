@@ -1,0 +1,50 @@
+/* styles.css - StockMaster Pro: larger controls, colorful filled icons, subtle gray background */
+:root{
+  --nav-width:280px;
+  --blue:#0f2a44;
+  --accent:#0b61a4;
+  --bg:#f6f8fa;
+  --card:#ffffff;
+  --muted:#6b7f8a;
+  --radius:12px;
+  --gap:18px;
+  --icon-size:22px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--blue)}
+.header{height:68px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #e9eef3;background:transparent}
+.app{display:flex;min-height:calc(100vh - 68px)}
+.sidebar{width:var(--nav-width);background:var(--blue);color:#fff;padding:26px;display:flex;flex-direction:column;gap:18px;position:fixed;left:0;top:68px;bottom:0;transition:transform .22s ease-in-out;box-shadow:2px 0 16px rgba(2,10,23,0.08);border-right:1px solid rgba(255,255,255,0.02)}
+.sidebar.hidden{transform:translateX(-115%)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:56px;height:56px;object-fit:contain}
+.brand h1{font-size:18px;margin:0;letter-spacing:1px}
+.nav{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.nav a{color:#fff;text-decoration:none;padding:14px;border-radius:10px;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.nav a .ic{width:38px;height:38px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06)}
+.nav a:hover{background:rgba(255,255,255,0.04)}
+.nav a.active{background:rgba(255,255,255,0.08)}
+.main{flex:1;margin-left:var(--nav-width);padding:26px}
+.container{max-width:1200px;margin:0 auto}
+.card{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:0 10px 30px rgba(3,10,23,0.06);}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+.title-row h2{margin:0}
+.big-btn{padding:12px 18px;border-radius:10px;background:var(--accent);color:#fff;border:0;font-weight:700;cursor:pointer;font-size:15px}
+.btn-ghost{background:transparent;border:1px solid #dbe7f2;color:var(--blue);padding:10px 14px;border-radius:10px;cursor:pointer}
+.login-wrap{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 68px)}
+.login-card{width:520px}
+.login-card h2{text-align:center;margin:6px 0 16px;color:var(--blue)}
+.table-wrap{overflow:auto;border-radius:10px}
+table{width:100%;border-collapse:collapse;background:var(--card);}
+th,td{padding:12px;border-bottom:1px solid #f1f6fa;text-align:left}
+thead th{background:#fbfdff}
+.actions{display:flex;gap:8px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;padding:8px;border-radius:8px;border:0;cursor:pointer}
+input,select,textarea{padding:12px;border-radius:10px;border:1px solid #e6edf3;background:#fff;font-size:14px}
+.footer-note{font-size:13px;color:var(--muted);margin-top:18px}
+@media(max-width:920px){
+  .sidebar{position:fixed;z-index:60;top:68px;height:calc(100% - 68px)}
+  .main{margin-left:0;padding:14px}
+  .login-card{width:360px}
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>StockMaster Pro | Dashboard</title><link rel="stylesheet" href="css/styles.css"/></head>
+<body>
+  <header class="header"><button id="menuBtn" class="menu-btn" aria-label="Abrir menú">☰</button><div class="title">StockMaster Pro | Dashboard</div></header>
+  <div class="app">
+    <aside class="sidebar hidden" aria-label="Navegación principal">
+      <div class="brand"><img src="assets/logo_blanco.png" alt="logo"/><div><h1>STOCKMASTER</h1><div style="font-size:12px;opacity:0.9">Gestión de Inventarios</div></div></div>
+      <nav class="nav" aria-label="Secciones">
+        <a href="dashboard.html"><span class="ic">📊</span> Dashboard</a>
+        <a href="materiales.html"><span class="ic">📦</span> Materiales</a>
+        <a href="entradas.html"><span class="ic">📥</span> Entradas</a>
+        <a href="salidas.html"><span class="ic">📤</span> Salidas</a>
+        <a href="proveedores.html"><span class="ic">🏢</span> Proveedores</a>
+        <a href="categorias.html"><span class="ic">🗂️</span> Categorías</a>
+        <a href="historial.html"><span class="ic">🕘</span> Historial</a>
+        <a href="usuarios.html"><span class="ic">👥</span> Usuarios</a>
+        <a href="acerca.html"><span class="ic">ℹ️</span> Acerca</a>
+        <a href="index.html"><span class="ic">🔒</span> Cerrar sesión</a>
+      </nav>
+      <div style="margin-top:auto;font-size:12px;color:rgba(255,255,255,0.8)">StockMaster Pro © 2025</div>
+    </aside>
+    <main class="main"><div class="container"><section><div class="title-row"><div><h2>Dashboard</h2><div style="color:var(--muted)">Resumen del inventario - StockMaster Pro</div></div><div style="text-align:right"><div style="font-size:13px;color:var(--muted)">Usuario: <strong>Administrador</strong></div></div></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px"><div class="card"><h3 style="margin:0">Total materiales</h3><div id="statMaterials" style="font-size:26px;font-weight:800;margin-top:8px">0</div></div><div class="card"><h3 style="margin:0">Entradas</h3><div id="statEntries" style="font-size:26px;font-weight:800;margin-top:8px">0</div></div><div class="card"><h3 style="margin:0">Salidas</h3><div id="statExits" style="font-size:26px;font-weight:800;margin-top:8px">0</div></div></div><div style="height:18px"></div><div class="card"><h3>Últimos movimientos</h3><div style="height:12px"></div><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>SKU</th><th>Cantidad</th><th>Usuario</th></tr></thead><tbody id="latestHistory"></tbody></table></div></div><script>setTimeout(()=>{const s=window.StockMaster.getState();document.getElementById('statMaterials').innerText=s.materials.length;document.getElementById('statEntries').innerText=s.entries.length;document.getElementById('statExits').innerText=s.exits.length;const t=document.getElementById('latestHistory');s.history.slice().reverse().slice(0,6).forEach(h=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${new Date(h.date).toLocaleString()}</td><td>${h.type}</td><td>${h.sku}</td><td>${h.qty||''}</td><td>${h.user||''}</td>`;t.appendChild(tr)})},200)</script></div></main>
+  </div>
+<script src="js/main.js"></script>
+</body>
+</html>

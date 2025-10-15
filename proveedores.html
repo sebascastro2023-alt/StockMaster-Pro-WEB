@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>StockMaster Pro | Proveedores</title><link rel="stylesheet" href="css/styles.css"/></head>
+<body>
+  <header class="header"><button id="menuBtn" class="menu-btn" aria-label="Abrir menú">☰</button><div class="title">StockMaster Pro | Proveedores</div></header>
+  <div class="app">
+    <aside class="sidebar hidden" aria-label="Navegación principal">
+      <div class="brand"><img src="assets/logo_blanco.png" alt="logo"/><div><h1>STOCKMASTER</h1><div style="font-size:12px;opacity:0.9">Gestión de Inventarios</div></div></div>
+      <nav class="nav" aria-label="Secciones">
+        <a href="dashboard.html"><span class="ic">📊</span> Dashboard</a>
+        <a href="materiales.html"><span class="ic">📦</span> Materiales</a>
+        <a href="entradas.html"><span class="ic">📥</span> Entradas</a>
+        <a href="salidas.html"><span class="ic">📤</span> Salidas</a>
+        <a href="proveedores.html"><span class="ic">🏢</span> Proveedores</a>
+        <a href="categorias.html"><span class="ic">🗂️</span> Categorías</a>
+        <a href="historial.html"><span class="ic">🕘</span> Historial</a>
+        <a href="usuarios.html"><span class="ic">👥</span> Usuarios</a>
+        <a href="acerca.html"><span class="ic">ℹ️</span> Acerca</a>
+        <a href="index.html"><span class="ic">🔒</span> Cerrar sesión</a>
+      </nav>
+      <div style="margin-top:auto;font-size:12px;color:rgba(255,255,255,0.8)">StockMaster Pro © 2025</div>
+    </aside>
+    <main class="main"><div class="container"><section><div class="title-row"><h2>Proveedores</h2><div><button id="btnAddProveedor" class="big-btn">Agregar proveedor</button></div></div><div style="height:12px"></div><div class="card table-wrap"><table><thead><tr><th>Nombre</th><th>Contacto</th><th>Teléfono</th></tr></thead><tbody id="proveedoresTbody"></tbody></table></div><script>document.getElementById('btnAddProveedor').addEventListener('click',()=>{const name=prompt('Nombre proveedor');if(!name) return;const contact=prompt('Contacto (email)')||'';const phone=prompt('Teléfono')||'';window.StockMaster.addSupplier({name,contact,phone});alert('Proveedor agregado');location.reload();});setTimeout(()=>{const tbody=document.getElementById('proveedoresTbody');const s=window.StockMaster.getState();if(tbody) s.suppliers.forEach(p=>{const tr=document.createElement('tr');tr.innerHTML=`<td>${p.name}</td><td>${p.contact||''}</td><td>${p.phone||''}</td>`;tbody.appendChild(tr);})},220);</script></section></div></main>
+  </div>
+<script src="js/main.js"></script>
+</body>
+</html>
